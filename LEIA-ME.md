@@ -4,6 +4,12 @@ Aplicativo local (PWA) para cada escola elaborar seu Calendário Escolar anual o
 partir da Resolução SEE do ano vigente, com validação automática do balanceamento de dias da
 semana exigido pelo Art. 3º.
 
+> **Este é o LEIA-ME do repositório** (desenvolvimento, arquitetura, como gerar e manter
+> distribuições). Para as instruções que uma escola recebe junto com o sistema — instalação,
+> ativação, uso do dia a dia —, veja [`LEIA-ME-ESCOLA.md`](LEIA-ME-ESCOLA.md); é o mesmo arquivo
+> que vai dentro do pacote gerado por `npm run preparar-distribuicao` (lá, renomeado para
+> `LEIA-ME.md`, já que é o único léia-me que a escola recebe).
+
 ## Requisitos
 
 - [Node.js](https://nodejs.org/) **20.11 ou superior** instalado na máquina. (Versões mais antigas,
@@ -133,23 +139,49 @@ Ao criar um novo cenário, você pode importar o PDF da resolução do ano vigen
   IA de sua preferência (ex.: um assistente maior, mais preciso); cole a resposta JSON de volta no
   sistema para revisão.
 
+## Desenvolvimento
+
+### Preparar o ambiente
+
+1. `npm install` na raiz (instala os workspaces `frontend\` e `backend\` juntos, e ativa os hooks
+   de git em `.husky\` — bump automático de versão e troca de conta do `gh` antes de cada push,
+   ver "Versionamento" abaixo).
+2. Copie `backend\.env.example` para `backend\.env` e preencha `ACTIVATION_WEBHOOK_URL` e
+   `ACTIVATION_API_KEY` (ver `distribuicao\apps-script\INSTRUCOES.md`). Sem isso, a ativação de
+   qualquer chave responde "não configurado" — inclusive em desenvolvimento local.
+
+### Rodar em desenvolvimento
+
+`npm run dev` na raiz sobe backend (porta 4001) e frontend (Vite, porta 5173, com proxy de `/api`
+para o backend) juntos, com hot-reload.
+
+### Testes e build
+
+- `npm test` — testes do backend e do frontend (Vitest).
+- `npm run build` — compila backend (`tsc`) e frontend (`vite build`) para `dist\` em cada um;
+  é o mesmo build que `iniciar.bat`/`iniciar.ps1` fazem sozinhos, sem intervenção, na primeira
+  execução de uma instalação nova.
+
+### Estrutura
+
+- `frontend\` — React + Vite: calendário, crivo e impressão.
+- `backend\` — Express local: ativação de licença, extração por IA (Ollama), persistência dos
+  cenários como JSON em `backup\`.
+- `distribuicao\apps-script\` — código-fonte do Google Apps Script (deploy separado, fora deste
+  repositório) que valida chaves de ativação contra a planilha de controle. Uso exclusivo de quem
+  distribui o sistema; nunca vai para uma escola (ver abaixo).
+
 ## Distribuindo para outras escolas
 
-Para levar o sistema para outra máquina, copie (ou zipe) esta pasta — incluindo `backup\` se quiser
-levar os cenários já criados, ou uma pasta `backup\` vazia para uma instalação nova. Apague
-`backend\data\license.json` da cópia antes de distribuir, para que a nova instalação peça uma chave
-de ativação própria em vez de herdar a ativação da máquina de origem.
+Rode `npm run preparar-distribuicao` na raiz. Isso gera (ou regenera do zero, se já existir) uma
+cópia pronta para entrega em `distribuicao\pacote-distribuicao\` — a partir do que está commitado
+no git, então automaticamente sem `node_modules`, sem builds, sem dados de nenhuma escola, sem a
+pasta `distribuicao\` (chaves de ativação e controle) e sem ferramentas de desenvolvimento — mas
+já com `backend\.env` real copiado (sem ele, a ativação não funciona na cópia) e com
+`LEIA-ME-ESCOLA.md` renomeado para `LEIA-ME.md`. Zipe essa pasta e envie.
 
-> **Certifique-se de incluir `backend\.env`** (com `ACTIVATION_WEBHOOK_URL` e `ACTIVATION_API_KEY`
-> preenchidos — veja `backend\.env.example` para o formato) na cópia entregue. Esse arquivo não
-> fica no controle de versão (contém segredo), então quem clonar o repositório em vez de copiar a
-> pasta de trabalho precisa criá-lo manualmente antes de distribuir — sem ele, a ativação de
-> qualquer chave falha com "não configurado".
-
-> **Nunca inclua a pasta `distribuicao\` no que é entregue às escolas.** Ela contém o lote de
-> chaves de ativação (incluindo as ainda não distribuídas) e o código-fonte do controle de
-> ativação — é de uso exclusivo de quem distribui o sistema, não do usuário final. Ao zipar para
-> entrega, exclua `distribuicao\` (e `backend\data\license.json`, como já orientado acima).
+Rode o script de novo sempre que quiser atualizar o pacote com as mudanças mais recentes do
+código — ele sobrescreve o conteúdo anterior por completo.
 
 Cada instalação precisa de uma chave de ativação (ver `distribuicao\apps-script\INSTRUCOES.md` para
 como gerar e controlar as chaves pela planilha). Cada chave libera um número limitado de

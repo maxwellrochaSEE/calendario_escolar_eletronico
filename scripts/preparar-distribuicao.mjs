@@ -15,11 +15,13 @@ const targetDir = path.join(root, 'distribuicao', 'pacote-distribuicao');
 const EXCLUDE_PREFIXES = [
   'distribuicao/', // a própria pasta de controle (chaves, apps-script) — nunca recursiva
   'scripts/', // gerar-chaves.mjs (só do distribuidor) e bump-version.mjs (só do hook de dev)
-  '.husky/', // hook de git, sem sentido fora de um clone do repositório
+  '.husky/', // hooks de git, sem sentido fora de um clone do repositório
   '.gitignore', // sem sentido sem um repositório git na cópia entregue
   'calendario_escolar.code-workspace', // workspace do VS Code de quem desenvolve
   'modelo_splash.html', // rascunho de referência, não é usado pelo app em si
   'backend/.env.example', // substituído pelo backend/.env real, copiado à parte abaixo
+  'LEIA-ME.md', // léia-me de desenvolvimento — o da escola (abaixo) é o que a escola recebe
+  'LEIA-ME-ESCOLA.md', // copiado à parte abaixo, renomeado para LEIA-ME.md no pacote
 ];
 
 function isExcluded(relPath) {
@@ -47,6 +49,11 @@ for (const relPath of trackedFiles) {
   copied++;
 }
 console.log(`${copied} arquivos copiados do controle de versão.`);
+
+// LEIA-ME-ESCOLA.md é o léia-me de desenvolvimento (LEIA-ME.md fica de fora, ver exclusões acima)
+// — na cópia entregue, é o único léia-me, então recebe o nome que uma escola espera encontrar.
+cpSync(path.join(root, 'LEIA-ME-ESCOLA.md'), path.join(targetDir, 'LEIA-ME.md'));
+console.log('LEIA-ME-ESCOLA.md incluído como LEIA-ME.md.');
 
 // backend/.env real — não é versionado (contém segredo), então git ls-files não o lista; sem
 // ele, a ativação de qualquer chave responde "não configurado" na cópia entregue.
