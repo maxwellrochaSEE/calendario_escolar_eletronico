@@ -1,0 +1,5 @@
+# Esta máquina tem várias contas do GitHub logadas (outros projetos, outras contas) — o
+# credential helper do `gh` usa sempre a conta "ativa" no momento, que pode ter sido trocada por
+# qualquer outro projeto. Este repositório é do GitHub maxwellrochaSEE, então força essa conta
+# como ativa antes de qualquer push, independente do que estava ativo antes.
+gh auth switch --hostname github.com --user maxwellrochaSEE 2>&1 || true
