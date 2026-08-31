@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Splash Screen com Loop Infinito - Calendário Escolar App</title>
+  
+  <!-- Fonte Moderna (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  
+  <!-- GSAP para Animação Fluida -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+    body {
+      background-color: #0f172a; /* Fundo escuro elegante */
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .splash-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    /* Container do Ícone (onde o loop acontece) */
+    .icon-box {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .shape {
+      border-radius: 12px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .shape-1 { background: linear-gradient(135deg, #2563eb, #1d4ed8); } /* Azul */
+    .shape-2 { background: linear-gradient(135deg, #059669, #10b981); } /* Verde */
+    .shape-3 { background: linear-gradient(135deg, #f59e0b, #d97706); } /* Laranja */
+    .shape-4 { background: linear-gradient(135deg, #6366f1, #4f46e5); } /* Roxo */
+
+    .title-container {
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .app-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .app-title span {
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #94a3b8;
+      margin-top: 6px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="splash-container">
+    <!-- Ícone com formas dinâmicas -->
+    <div class="icon-box">
+      <div class="shape shape-1" id="s1"></div>
+      <div class="shape shape-2" id="s2"></div>
+      <div class="shape shape-3" id="s3"></div>
+      <div class="shape shape-4" id="s4"></div>
+    </div>
+
+    <!-- Título do Aplicativo -->
+    <div class="title-container">
+      <h1 class="app-title">Calendário <span>Escolar</span></h1>
+      <p class="subtitle">Conforme Resoluções SEE-MG</p>
+    </div>
+  </div>
+
+  <script>
+    // 1. TIMELINE DE ENTRADA (RÁPIDA)
+    // ease: "back.out" dá um efeito de "mola" moderno
+    const tlIn = gsap.timeline({ defaults: { ease: "back.out(1.7)" } });
+
+    tlIn.fromTo(".shape", 
+      { scale: 0, opacity: 0, rotation: -90 },
+      { scale: 1, opacity: 1, rotation: 0, duration: 0.6, stagger: 0.08 }
+    )
+    .fromTo(".app-title", 
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
+      "-=0.3"
+    )
+    .fromTo(".subtitle", 
+      { opacity: 0 },
+      { opacity: 1, duration: 0.4 },
+      "-=0.2"
+    );
+
+    // 2. TIMELINE DO LOOP INFINITO (COMEÇA APÓS A ENTRADA)
+    // ease: "none" garante que a velocidade seja constante no loop
+    tlIn.add(() => {
+      // Movimento DISCRETO e ASSÍNCRONO dos blocos
+      gsap.to(".shape", {
+        rotation: "+=360", // Gira 360 graus infinitamente
+        duration: 8,       // Bem devagar para ser discreto
+        repeat: -1,        // Loop infinito
+        ease: "none",      // Sem aceleração/desaceleração
+        stagger: {
+          each: 0.5,       // Um começa 0.5s depois do outro
+          repeat: -1       // O stagger também se repete infinitamente
+        }
+      });
+
+      // Pulso sutil de tamanho e brilho (opcional)
+      gsap.to(".icon-box", {
+        scale: 1.03,        // Aumenta 3%
+        duration: 2,
+        yoyo: true,          // Vai e volta
+        repeat: -1,
+        ease: "sine.inOut"   // Suave como uma respiração
+      });
+    });
+  </script>
+</body>
+</html>

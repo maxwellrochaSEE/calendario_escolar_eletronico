@@ -1,0 +1,34 @@
+# dependências
+node_modules/
+
+# build
+frontend/dist/
+backend/dist/
+
+# estado e segredos por instalação (chave de sessão, código de ativação usado) — nunca versionar
+backend/data/
+backend/.env
+
+# cenários reais das escolas (nome, endereço, telefone, e-mail) — dado real, nunca público
+backup/*
+!backup/.gitkeep
+
+# lote de chaves de ativação ainda não distribuídas — nunca público
+distribuicao/*.tsv
+
+# logs e arquivos temporários
+*.log
+npm-debug.log*
+
+# SO / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# documentos de trabalho pessoais/de uma escola específica na raiz do projeto (PDFs de
+# resoluções usados como exemplo de extração, notas fiscais, planilhas de uma escola) — não são
+# código-fonte do projeto e não devem ir para um repositório público
+*.pdf
+
+# atalho gerado localmente (aponta para o caminho absoluto desta instalação — não é código)
+*.lnk

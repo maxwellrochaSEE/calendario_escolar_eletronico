@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendário Escolar</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: #0f172a;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .splash-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.75rem;
+    animation: fade-in 0.35s ease-out both;
+  }
+
+  .icon-box {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .shape {
+    border-radius: 12px;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: scale(0) rotate(-90deg);
+    animation: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, spin 8s linear infinite;
+    animation-delay: var(--pop-delay), var(--pop-delay);
+  }
+
+  .shape-1 { background: linear-gradient(135deg, #2563eb, #1d4ed8); --pop-delay: 0s; }
+  .shape-2 { background: linear-gradient(135deg, #059669, #10b981); --pop-delay: 0.08s; }
+  .shape-3 { background: linear-gradient(135deg, #f59e0b, #d97706); --pop-delay: 0.16s; }
+  .shape-4 { background: linear-gradient(135deg, #6366f1, #4f46e5); --pop-delay: 0.24s; }
+
+  .title-container { text-align: center; }
+
+  .app-title {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+
+  .app-title span {
+    background: linear-gradient(90deg, #38bdf8, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: #94a3b8;
+    margin-top: 6px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .status {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-top: 0.5rem;
+    min-height: 1.2em;
+  }
+
+  @keyframes pop-in {
+    0% { opacity: 0; transform: scale(0) rotate(-90deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  @keyframes spin {
+    0%, 6.25% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+  <div class="splash-container">
+    <div class="icon-box">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+    </div>
+    <div class="title-container">
+      <h1 class="app-title">Calendário <span>Escolar</span></h1>
+      <p class="subtitle">Conforme Resoluções SEE-MG</p>
+      <p class="status" id="status">Iniciando o sistema…</p>
+    </div>
+  </div>
+
+  <script>
+    // Esta página abre instantaneamente (é um arquivo local, sem depender do servidor) para dar
+    // feedback visual imediato enquanto o servidor Node ainda está subindo em segundo plano.
+    // Assim que ele responder, navega para o app de verdade na mesma janela.
+    var APP_URL = 'http://localhost:4001/';
+    var startedAt = Date.now();
+    var statusEl = document.getElementById('status');
+
+    function checkServer() {
+      var img = new Image();
+      img.onload = function () {
+        window.location.replace(APP_URL);
+      };
+      img.onerror = function () {
+        var elapsed = Date.now() - startedAt;
+        if (elapsed > 15000) {
+          statusEl.textContent = 'Isso está demorando mais que o normal, aguarde mais um pouco…';
+        }
+        setTimeout(checkServer, 250);
+      };
+      img.src = APP_URL + 'favicon.ico?t=' + Date.now();
+    }
+
+    checkServer();
+  </script>
+</body>
+</html>

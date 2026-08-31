@@ -1,0 +1,931 @@
+:root {
+  --color-primary: #1e3a5f;
+  --color-primary-dark: #14293f;
+  --color-secondary: #2f7d5f;
+  --color-bg: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-border: #d7dfe7;
+  --color-text: #1c2733;
+  --color-muted: #64748b;
+
+  --day-ferias: #fbe2d1;
+  --day-recesso: #61ffe1;
+  --day-feriado-nacional: #ff0000;
+  --day-feriado-municipal: #b771cd;
+  --day-dia-escolar: #f2b9fd;
+  --day-letivo: #ffffff;
+  --day-sabado-letivo: #00b050;
+  --day-paralisacao: #e67e00;
+  --day-nao-letivo: #ffffff;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #10161d;
+    --color-surface: #1a2330;
+    --color-border: #2c3947;
+    --color-text: #e6ebf0;
+    --color-muted: #93a2b3;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  height: 100vh;
+}
+
+.app-main {
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-width: 0;
+  padding: 1.5rem 2rem;
+}
+
+.btn {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: 6px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.btn:hover {
+  border-color: var(--color-primary);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+}
+
+.btn-danger {
+  color: #b3261e;
+  border-color: #f2b8b5;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.gate-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+}
+
+.gate-card {
+  background: var(--color-surface);
+  border-radius: 14px;
+  padding: 2.5rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.gate-code {
+  font-family: 'Consolas', monospace;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  background: var(--color-bg);
+  border: 1px dashed var(--color-primary);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  word-break: break-all;
+}
+
+.splash-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0f172a;
+  overflow: hidden;
+}
+
+.splash-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  font-family: 'Inter', -apple-system, Segoe UI, sans-serif;
+}
+
+.splash-container .icon-box {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.splash-container .shape {
+  border-radius: 12px;
+  width: 100%;
+  height: 100%;
+}
+
+.splash-container .shape-1 { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+.splash-container .shape-2 { background: linear-gradient(135deg, #059669, #10b981); }
+.splash-container .shape-3 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.splash-container .shape-4 { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+
+.splash-container .title-container {
+  text-align: center;
+  overflow: hidden;
+}
+
+.splash-container .app-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.splash-container .app-title span {
+  background: linear-gradient(90deg, #38bdf8, #34d399);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.splash-container .subtitle {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #94a3b8;
+  margin-top: 6px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.splash-progress-track {
+  width: 220px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.splash-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #38bdf8, #34d399);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.badge-ok {
+  background: #d7f2e3;
+  color: #1a7a45;
+}
+
+.badge-warn {
+  background: #ffe8cc;
+  color: #a35b00;
+}
+
+.badge-error {
+  background: #fbd7d5;
+  color: #a3231a;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+  background: var(--color-primary);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.sidebar h1 {
+  font-size: 1rem;
+  margin: 0.25rem 0.25rem 1rem;
+}
+
+.sidebar-scenario-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sidebar-scenario {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0.6rem 0.7rem;
+  cursor: pointer;
+  color: white;
+  text-align: left;
+}
+
+.sidebar-scenario:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.sidebar-scenario.active {
+  border-color: white;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.sidebar-scenario small {
+  display: block;
+  opacity: 0.75;
+  margin-top: 0.2rem;
+}
+
+.sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+/* --- Calendar grid --- */
+.month-grid {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  will-change: transform;
+}
+
+.month-grid:hover {
+  transform: scale(1.035);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+  position: relative;
+  z-index: 2;
+}
+
+.month-grid-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-bg);
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  background: var(--color-bg);
+  padding: 0.5rem;
+}
+
+.day-grid-weekday {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  padding-bottom: 0.3rem;
+}
+
+.day-card {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  position: relative;
+}
+
+.day-card:hover {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.day-card.empty {
+  cursor: default;
+  background: transparent !important;
+}
+
+.day-tag-symbol {
+  font-size: 0.62rem;
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.day-tag-symbol-red {
+  color: #d40000;
+}
+
+.day-tag-symbol-black {
+  color: inherit;
+}
+
+.months-grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+  min-width: 0;
+}
+
+.calendar-sticky-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-bg);
+  margin-bottom: 1rem;
+}
+
+.legend-wrapper {
+  border-top: 1px solid var(--color-border);
+}
+
+.legend-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0.55rem 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.legend-toggle:hover {
+  color: var(--color-primary);
+}
+
+.legend-toggle-caret {
+  display: inline-block;
+  font-weight: 400;
+}
+
+.legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.94rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-swatch {
+  width: 17px;
+  height: 17px;
+  border-radius: 3px;
+  border: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.legend-symbol {
+  min-width: 17px;
+  font-weight: 700;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.legend-symbol-red {
+  color: #d40000;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tab {
+  padding: 0.5rem 1rem;
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.tab.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+  font-weight: 600;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 15, 20, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal {
+  background: var(--color-surface);
+  border-radius: 12px;
+  padding: 1.5rem;
+  max-width: 560px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.toast-success {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #1a7a45;
+  color: #ffffff;
+  padding: 0.9rem 1rem 0.9rem 1.25rem;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  z-index: 200;
+  font-weight: 600;
+  max-width: 380px;
+}
+
+.toast-close {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.25rem;
+}
+
+table.balance-table,
+table.correspondence-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+table.balance-table th,
+table.balance-table td,
+table.correspondence-table th,
+table.correspondence-table td {
+  border: 1px solid var(--color-border);
+  padding: 0.4rem 0.6rem;
+  text-align: center;
+}
+
+.monthly-weekday-blocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.form-field label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  margin-bottom: 0.25rem;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+@media print {
+  .sidebar,
+  .no-print {
+    display: none !important;
+  }
+  .app-shell {
+    display: block;
+  }
+  .app-main {
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 6mm;
+}
+
+.print-calendar,
+.print-calendar * {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  color-adjust: exact;
+}
+
+.print-calendar {
+  background: #ffffff;
+  color: #000000;
+  padding: 0.3rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@media screen {
+  .print-calendar {
+    max-width: 900px;
+    margin: 0 auto;
+    box-shadow: 0 0 0 1px var(--color-border);
+  }
+}
+
+.print-crivo-page {
+  background: #ffffff;
+  color: #000000;
+  padding: 0.3rem;
+  font-family: Arial, Helvetica, sans-serif;
+  break-before: page;
+  page-break-before: always;
+}
+
+@media screen {
+  .print-crivo-page {
+    max-width: 900px;
+    margin: 2rem auto 0;
+    box-shadow: 0 0 0 1px var(--color-border);
+  }
+}
+
+.print-crivo-title {
+  text-align: center;
+  font-size: 1rem;
+  text-transform: uppercase;
+  margin: 0 0 0.6rem;
+}
+
+.print-crivo-page .card {
+  background: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+  border-radius: 8px;
+}
+
+.print-crivo-page table.balance-table,
+.print-crivo-page table.correspondence-table {
+  font-size: 0.62rem;
+}
+
+.print-crivo-page table.balance-table th,
+.print-crivo-page table.balance-table td,
+.print-crivo-page table.correspondence-table th,
+.print-crivo-page table.correspondence-table td {
+  border: 1px solid #000000;
+  padding: 0.2rem 0.3rem;
+}
+
+.print-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-align: center;
+  margin-bottom: 0.45rem;
+  border: 2px solid #000000;
+  border-radius: 10px;
+  padding: 0.35rem 0.55rem;
+}
+
+.print-logo {
+  height: 78px;
+  width: 78px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.print-header-text {
+  flex: 1;
+}
+
+.print-header-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.print-header-line {
+  font-size: 0.68rem;
+}
+
+.print-header-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #c00000;
+  margin-top: 0.25rem;
+}
+
+.print-months-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.print-month-grid {
+  border: 2px solid #000000;
+  border-radius: 8px;
+  overflow: hidden;
+  padding-bottom: 3px;
+}
+
+.print-month-grid-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  padding: 0.08rem 0.25rem;
+  font-weight: 700;
+  font-size: 0.53rem;
+  border-bottom: 2px solid #000000;
+}
+
+.print-day-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1.5px;
+}
+
+.print-day-grid-weekday {
+  text-align: center;
+  font-size: 0.49rem;
+  font-weight: 700;
+  padding: 0.03rem 0;
+  border-bottom: 1.5px solid #000000;
+}
+
+.print-day-card {
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.52rem;
+  font-weight: 700;
+  border: 0.75px solid #000000;
+  border-radius: 2.5px;
+  position: relative;
+}
+
+.print-day-card.empty {
+  border: none;
+  background: transparent !important;
+}
+
+.print-symbol {
+  font-size: 0.46rem;
+  font-weight: 700;
+  margin-left: 1px;
+}
+
+.print-symbol-red {
+  color: #ff0000;
+}
+
+.print-symbol-black {
+  color: #000000;
+}
+
+.print-footer {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+  align-items: start;
+}
+
+.print-legend-card {
+  border: 2px solid #000000;
+  border-radius: 10px;
+  overflow: hidden;
+  padding-bottom: 3px;
+}
+
+.print-legend-table {
+  font-size: 0.54rem;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.print-legend-table td {
+  padding: 0.08rem 0.28rem;
+  vertical-align: middle;
+  border: 1px solid #000000;
+}
+
+.print-legend-mark {
+  width: 1.1rem;
+  text-align: center;
+}
+
+.print-observacoes {
+  border: 2px solid #000000;
+  border-radius: 10px;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.56rem;
+  height: 100%;
+}
+
+.print-observacoes h4 {
+  margin: 0 0 0.28rem;
+  font-size: 0.64rem;
+  text-align: center;
+}
+
+.print-observacoes p {
+  margin: 0.13rem 0;
+  text-align: center;
+}
+
+.print-observacoes-freeform {
+  white-space: pre-line;
+  margin-top: 0.3rem;
+  border-top: 1px dashed #888;
+  padding-top: 0.28rem;
+  text-align: left;
+}
+
+.print-timestamp {
+  text-align: right;
+  font-size: 0.5rem;
+  color: #444444;
+  margin: 0.3rem 0 0;
+}
+
+.print-sabados-list {
+  text-align: left;
+  margin-bottom: 0.35rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px dashed #888;
+}
+
+.print-sabados-list strong {
+  display: block;
+  text-align: center;
+  margin-bottom: 0.15rem;
+}
+
+.print-sabados-list p {
+  text-align: left;
+  margin: 0.05rem 0;
+}
+
+/* Prévia em tela: fonte 15% maior e mais espaço vertical do que o PDF impresso de fato
+   (que precisa caber em 1 página A4). Aqui pode rolar verticalmente; a largura não muda. */
+@media screen {
+  .print-header {
+    margin-bottom: 0.7rem;
+    padding: 0.55rem 0.55rem;
+  }
+
+  .print-logo {
+    height: 90px;
+    width: 90px;
+  }
+
+  .print-header-name {
+    font-size: 1.265rem;
+  }
+
+  .print-header-line {
+    font-size: 0.782rem;
+  }
+
+  .print-header-title {
+    font-size: 0.897rem;
+    margin-top: 0.4rem;
+  }
+
+  .print-months-grid {
+    row-gap: 0.65rem;
+    margin-top: 0.75rem;
+  }
+
+  .print-month-grid {
+    padding-bottom: 6px;
+  }
+
+  .print-month-grid-header {
+    font-size: 0.61rem;
+    padding-top: 0.16rem;
+    padding-bottom: 0.16rem;
+  }
+
+  .print-day-grid-weekday {
+    font-size: 0.5635rem;
+    padding-top: 0.1rem;
+    padding-bottom: 0.1rem;
+  }
+
+  .print-day-card {
+    height: 26px;
+    font-size: 0.598rem;
+  }
+
+  .print-symbol {
+    font-size: 0.529rem;
+  }
+
+  .print-footer {
+    margin-top: 0.9rem;
+  }
+
+  .print-legend-card {
+    padding-bottom: 6px;
+  }
+
+  .print-legend-table {
+    font-size: 0.621rem;
+  }
+
+  .print-legend-table td {
+    padding-top: 0.16rem;
+    padding-bottom: 0.16rem;
+  }
+
+  .print-observacoes {
+    font-size: 0.644rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .print-observacoes h4 {
+    font-size: 0.736rem;
+    margin-bottom: 0.35rem;
+  }
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1e3a5f" />
+    <title>Calendário Escolar SEE-MG</title>
+    <script>
+      // Limpeza defensiva: instalações antigas registraram um service worker (PWA) que às
+      // vezes continuava servindo uma versão desatualizada do app mesmo depois de recompilado.
+      // O app não usa mais service worker de propósito — isto aqui só remove o registro
+      // antigo (se existir) e força uma recarga completa (equivalente a Ctrl+F5), uma única
+      // vez por abertura do app, antes de o resto da página carregar.
+      (function () {
+        if (sessionStorage.getItem('ce_sw_cleanup_done')) return;
+        if (!('serviceWorker' in navigator)) return;
+        sessionStorage.setItem('ce_sw_cleanup_done', '1');
+
+        var unregisterSW = navigator.serviceWorker.getRegistrations().then(function (regs) {
+          return Promise.all(regs.map(function (r) { return r.unregister(); }));
+        });
+        var clearCaches = 'caches' in window
+          ? caches.keys().then(function (keys) { return Promise.all(keys.map(function (k) { return caches.delete(k); })); })
+          : Promise.resolve();
+
+        Promise.all([unregisterSW, clearCaches])
+          .then(function (results) {
+            var hadSomethingToClean = results[0].length > 0;
+            if (hadSomethingToClean) location.reload();
+          })
+          .catch(function () {});
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
