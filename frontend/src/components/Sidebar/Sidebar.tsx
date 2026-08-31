@@ -35,6 +35,7 @@ export default function Sidebar() {
   return (
     <aside className="sidebar">
       <h1>📅 Calendário Escolar</h1>
+      <p className="sidebar-version">Versão {__APP_VERSION__}</p>
       <div className="sidebar-actions">
         <button className="btn btn-primary" onClick={() => navigate('/extrair')}>
           + Novo cenário

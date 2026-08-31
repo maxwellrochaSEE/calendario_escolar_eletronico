@@ -206,6 +206,13 @@ textarea {
   text-transform: uppercase;
 }
 
+.splash-version {
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: #64748b;
+  margin-top: 8px;
+}
+
 .splash-progress-track {
   width: 220px;
   height: 5px;
@@ -255,7 +262,13 @@ textarea {
 
 .sidebar h1 {
   font-size: 1rem;
-  margin: 0.25rem 0.25rem 1rem;
+  margin: 0.25rem 0.25rem 0.15rem;
+}
+
+.sidebar-version {
+  margin: 0 0.25rem 1rem;
+  font-size: 0.72rem;
+  opacity: 0.65;
 }
 
 .sidebar-scenario-list {

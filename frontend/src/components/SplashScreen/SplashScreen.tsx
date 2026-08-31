@@ -82,6 +82,7 @@ export default function SplashScreen() {
           <p className="subtitle" ref={subtitleRef}>
             Conforme Resoluções SEE-MG
           </p>
+          <p className="splash-version">Versão {__APP_VERSION__}</p>
         </div>
         <div className="splash-progress-track">
           <div className="splash-progress-fill" ref={progressRef} />
