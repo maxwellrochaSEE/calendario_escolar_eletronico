@@ -16,6 +16,10 @@ backup/*
 # lote de chaves de ativação ainda não distribuídas — nunca público
 distribuicao/*.tsv
 
+# pacote de distribuição gerado (contém backend/.env com o segredo real) — regenerável a
+# qualquer momento via `npm run preparar-distribuicao`, nunca deve ir para o repositório
+distribuicao/pacote-distribuicao/
+
 # logs e arquivos temporários
 *.log
 npm-debug.log*
