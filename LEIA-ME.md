@@ -154,3 +154,17 @@ de ativação própria em vez de herdar a ativação da máquina de origem.
 Cada instalação precisa de uma chave de ativação (ver `distribuicao\apps-script\INSTRUCOES.md` para
 como gerar e controlar as chaves pela planilha). Cada chave libera um número limitado de
 instalações — hoje configurado para 2 por chave.
+
+## Versionamento
+
+A versão do sistema (mostrada na splash e na barra lateral) fica em `version`, em três
+`package.json` (raiz, `frontend\` e `backend\`) — sempre os três com o mesmo valor.
+
+Ela sobe **sozinha**: um hook de pre-commit (`.husky\pre-commit`, ativado automaticamente pelo
+`npm install`) roda `scripts\bump-version.mjs` sempre que um commit mexe em código do app
+(`frontend\src\`, `backend\src\`, `frontend\index.html`, `loading.html` ou `frontend\public\`),
+somando 1 ao PATCH (X.Y.**Z**) e incluindo a mudança no mesmo commit — inclusive atualizando o
+texto fixo em `loading.html`. Só não faz isso se a versão já tiver sido alterada manualmente
+nesse commit, o que é o caminho para subir MINOR/MAJOR (X.**Y**.Z / **X**.Y.Z) de propósito,
+como aconteceu na 1.0.0 → 1.1.0: edite o `version` nos três `package.json` você mesmo antes de
+commitar, e o hook respeita a escolha em vez de somar mais um PATCH em cima.

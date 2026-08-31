@@ -1,0 +1,14 @@
+CHANGED=$(git diff --cached --name-only)
+
+# Só mexe com versão se o commit realmente tocar em algo que roda no app (código-fonte do
+# frontend/backend, ou as duas telas estáticas de entrada) — mudanças só em docs, scripts
+# internos etc. não disparam bump.
+if echo "$CHANGED" | grep -qE '^(frontend/src/|backend/src/|frontend/index\.html|loading\.html|frontend/public/)'; then
+  # Se a versão já foi alterada manualmente neste mesmo commit (ex.: um MINOR/MAJOR deliberado,
+  # como o 1.1.0), respeita a escolha e não soma mais um PATCH em cima.
+  if git diff --cached -- package.json | grep -q '"version":'; then
+    echo "[pre-commit] Versão já foi alterada manualmente neste commit — pulando o bump automático."
+  else
+    node scripts/bump-version.mjs
+  fi
+fi
